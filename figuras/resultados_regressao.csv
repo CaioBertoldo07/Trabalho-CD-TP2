@@ -1,0 +1,6 @@
+,MAE,MSE,RMSE,R²
+KNN normalizado (K=7),1.8564,6.3289,2.5157,0.8823
+KNN sem normalização (K=9),2.6904,12.3272,3.511,0.7707
+Regressão Linear,2.2882,8.3387,2.8877,0.8449
+Árvore (max_depth=4),2.3302,11.3711,3.3721,0.7885
+Baseline (média),5.9554,53.9833,7.3473,-0.004

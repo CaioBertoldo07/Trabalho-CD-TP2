@@ -1,0 +1,8 @@
+# Dependências do TP2 (testado com Python 3.14, pandas 3.1.1, numpy 2.5.5,
+# matplotlib 3.11.2, scikit-learn 1.9.1)
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+scikit-learn>=1.2
+jinja2>=3.0        # usado pelo pandas para formatar as tabelas (DataFrame.style)
+jupyter>=1.0

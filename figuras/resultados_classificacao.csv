@@ -1,0 +1,5 @@
+,Acurácia,Precisão (yes),Recall (yes),F1 (yes),F1 macro,Acurácia balanceada,ROC-AUC
+KNN (K=11),0.897,0.5969,0.2655,0.3675,0.6557,0.6214,0.7651
+Naive Bayes,0.8529,0.3818,0.4931,0.4304,0.673,0.6959,0.7833
+Árvore (max_depth=10),0.8969,0.5832,0.2991,0.3954,0.6696,0.636,0.76
+"Baseline (sempre ""no"")",0.8873,0.0,0.0,0.0,0.4701,0.5,0.5
