@@ -46,9 +46,11 @@ Para executar tudo pela linha de comando, do início ao fim:
 jupyter nbconvert --to notebook --execute --inplace TP2_Caio_Leonardo.ipynb
 ```
 
-- A execução completa leva cerca de **1 a 2 minutos**. O passo mais lento é a validação cruzada do KNN na base Bank Marketing.
+- A execução completa leva cerca de **1 a 3 minutos**, dependendo da máquina. O passo mais lento é a validação cruzada do KNN na base Bank Marketing.
 - O notebook lê as bases da pasta `dados/` (caminho relativo), por isso deve ser executado a partir da pasta do projeto.
-- Os resultados são reprodutíveis: a semente aleatória é fixa (`SEED = 42`).
+- Os resultados são reprodutíveis: a semente aleatória é fixa (`SEED = 42`). Em outra máquina ou com outras versões das bibliotecas,
+  alguns valores do KNN podem variar a partir da **4ª casa decimal** (ex.: ROC-AUC 0,7651 × 0,7647). A causa é o desempate entre
+  vizinhos à mesma distância, que é comum com atributos *one-hot*. As configurações escolhidas e as conclusões não mudam.
 - Testado com Python 3.14, pandas 3.1.1, numpy 2.5.5, matplotlib 3.11.2 e scikit-learn 1.9.1.
 
 ## Metodologia (resumo)

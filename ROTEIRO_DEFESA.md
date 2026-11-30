@@ -45,8 +45,17 @@ contada várias vezes e a probabilidade vai para os extremos. A classificação 
 **Por que a normalização não muda a árvore?** A árvore compara um atributo por vez com um limiar (`weight <= 2800`). Mudar a
 escala muda o número do limiar, mas não a divisão dos dados.
 
-**E a regressão linear?** As previsões são idênticas com ou sem escala (testamos: diferença de 1e-13). Os coeficientes só ficam
-comparáveis quando os atributos estão padronizados.
+**E a regressão linear?** As previsões são idênticas com ou sem escala. A célula de verificação da seção B.3.2 mostra uma diferença
+máxima de 4e-13 mpg, que é só arredondamento. Os coeficientes só ficam comparáveis quando os atributos estão padronizados.
+
+**E o Naive Bayes? Ele não deveria ser invariante à escala?** Na teoria, sim. Mas o `var_smoothing` do scikit-learn soma a todas
+as variâncias `var_smoothing × maior variância`. Sem normalização, a maior variância é a de `nr.employed` (≈ 5.250), então
+o termo somado vira ≈ 52 e "apaga" os atributos one-hot, cuja variância é de no máximo 0,25. Testamos na seção A.3.2: o recall
+cai de 0,484 para 0,355 e o F1 de 0,420 para 0,409 sem normalização.
+
+**Se o professor rodar e der um número um pouco diferente?** Pode variar a partir da 4ª casa decimal em outra máquina ou com
+outras versões das bibliotecas, por causa do desempate entre vizinhos à mesma distância no KNN. As escolhas (K = 11, depth = 10,
+K = 7) e as conclusões continuam as mesmas.
 
 **Por que o coeficiente de `displacement` é positivo?** Por multicolinearidade: `displacement`, `weight`, `cylinders` e
 `horsepower` têm correlação de 0,84 a 0,95 entre si, e o peso "absorve" o efeito. Por isso não interpretamos coeficientes isolados.
